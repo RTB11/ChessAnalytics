@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Phòng phân tích cờ</title>
+<meta name="claude:search" content="App phân tích ván cờ chess.com bằng tiếng Việt. Xem thống kê độ chính xác, sai lầm, khai cuộc và thời gian; xem lại từng ván trên bàn cờ với Stockfish; luyện lại các thế đã đi sai; hỏi huấn luyện viên AI nên cải thiện gì. Nền tím mận, bàn cờ tím nhạt. Còn gọi là chess analytics, game review, chess coach.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <div class="in top"><h1>Phòng phân tích cờ</h1><button id="sync" class="ghost">Thêm ván mới</button></div>
+  <nav class="in scroll" aria-label="Các phần"><a href="#tong-quan">Tổng quan</a><a href="#hlv">HLV AI</a><a href="#luyen-tap">Luyện tập</a><a href="#van-dau">Ván đấu</a></nav>
+</header>
+<div id="bar" hidden><div class="in"><span id="barT"></span><progress id="barP" max="1" value="0"></progress><button id="barX" class="ghost">Dừng</button></div></div>
+<div id="load" class="in"><p>Đang tải các ván đấu… <span id="loadN"></span></p></div>
+<div id="filters" class="in" hidden>
+  <div class="seg" id="fN" role="group" aria-label="Số ván gần nhất"></div>
+  <div class="seg" id="fC" role="group" aria-label="Loại cờ"></div>
+  <span id="fT" class="mut"></span>
+</div>
+<main>
+  <section id="v-tong-quan" hidden></section>
+  <section id="v-hlv" hidden>
+    <div class="in">
+      <div id="coach"></div>
+      <div class="ask"><h2>Hỏi huấn luyện viên</h2>
+        <p class="mut">HLV trả lời dựa trên số liệu và sai lầm trong các ván đang chọn ở trên.</p>
+        <div id="sug" class="chips"></div><div id="chat" aria-live="polite"></div>
+        <form id="askF"><label for="q" class="sr">Câu hỏi</label><textarea id="q" rows="2" placeholder="Ví dụ: Vì sao tôi hay thua khi cầm Trắng?"></textarea><button id="askB">Hỏi</button></form></div>
+    </div></section>
+  <section id="v-luyen-tap" hidden></section>
+  <section id="v-van-dau" hidden></section>
+  <section id="v-van" hidden></section>
+</main>
+<footer class="in mut">Độ chính xác tính theo công thức của Lichess nên khác số của chess.com. Dữ liệu công khai từ chess.com. Máy cờ <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 18</a> (GPLv3), quân cờ của Colin M.L. Burnett (GPLv2+).</footer>
+<dialog id="dlg"><form method="dialog"><h2>Thêm ván mới</h2>
+  <ol><li>Mở <a id="apiL" target="_blank" rel="noopener">các ván tháng này</a> trên chess.com.</li><li>Chọn tất cả, sao chép rồi dán vào ô dưới, hoặc lưu trang và chọn tệp.</li></ol>
+  <label for="paste">Dữ liệu ván đấu (JSON hoặc PGN của chess.com)</label><textarea id="paste" rows="5"></textarea>
+  <label for="file">Hoặc chọn tệp</label><input type="file" id="file" accept=".json,.pgn,.txt">
+  <p id="dlgE" class="bad" role="alert"></p>
+  <div class="row"><button id="dlgGo" type="button">Phân tích ván mới</button><button class="ghost2" value="x">Đóng</button></div></form></dialog>
+<div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
